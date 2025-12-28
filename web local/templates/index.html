@@ -1,0 +1,50 @@
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bewässerungssystem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .status {
+            font-size: 1.5em;
+            margin: 20px;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .trocken { background-color: red; color: white; }
+        .feucht { background-color: green; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1>🌱 Bewässerungssystem</h1>
+    <p>Status der Bewässerung: <strong id="bewässerungsstatus">Lade...</strong></p>
+    <p>Aktuelle Bodenfeuchtigkeit: <span id="feuchtigkeitsstatus">Lade...</span></p>
+
+    <script>
+        function aktualisiereStatus() {
+            fetch('/status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('bewässerungsstatus').innerText = data.bewässerung ? "Pumpe AKTIV" : "P>
+                    document.getElementById('feuchtigkeitsstatus').innerText = data.feuchtigkeit;
+
+                    if (data.feuchtigkeit === "Trocken") {
+                        document.getElementById('feuchtigkeitsstatus').className = "status trocken";
+                    } else {
+                        document.getElementById('feuchtigkeitsstatus').className = "status feucht";
+                    }
+                });
+        }
+
+        setInterval(aktualisiereStatus, 5000);
+        aktualisiereStatus();
+    </script>
+
+</body>
+</html>
